@@ -1,0 +1,20 @@
+spring:
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6379}
+      username: ${REDIS_USERNAME:default}
+      password: ${REDIS_PASSWORD:}
+      ttl: ${REDIS_CHAT_TTL_SECONDS:3600}
+
+pgvector:
+  host: ${PGVECTOR_HOST:127.0.0.1}
+  port: ${PGVECTOR_PORT:5432}
+  database: ${PGVECTOR_DATABASE:rag_local}
+  user: ${PGVECTOR_USER:rag_app}
+  password: ${PGVECTOR_PASSWORD}
+  table: ${PGVECTOR_TABLE:agent_embedding}
+  dimension: ${PGVECTOR_DIMENSION:1024}
+
+rag:
+  docs-path: ${RAG_DOCS_PATH:./data/docs}

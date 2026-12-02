@@ -1,0 +1,61 @@
+spring:
+  application:
+    name: InfiniteChat-Agent
+  profiles:
+    default: dev
+  web:
+    resources:
+      static-locations: classpath:/front/
+  mail:
+    host: ${SMTP_HOST:}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USERNAME:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+
+server:
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  port: ${SERVER_PORT:10010}
+  servlet:
+    context-path: /api
+
+langchain4j:
+  community:
+    dashscope:
+      chat-model:
+        model-name: ${DASHSCOPE_CHAT_MODEL:qwen3-max}
+        api-key: ${DASHSCOPE_API_KEY}
+      streaming-chat-model:
+        model-name: ${DASHSCOPE_CHAT_MODEL:qwen3-max}
+        api-key: ${DASHSCOPE_API_KEY}
+      embedding-model:
+        model-name: ${DASHSCOPE_EMBEDDING_MODEL:text-embedding-v4}
+        api-key: ${DASHSCOPE_API_KEY}
+
+bigmodel:
+  api-key: ${BIGMODEL_API_KEY:}
+
+tools:
+  mcp:
+    enabled: ${MCP_ENABLED:false}
+  email:
+    enabled: ${EMAIL_ENABLED:false}
+
+rag:
+  load-on-startup: ${RAG_LOAD_ON_STARTUP:false}
+  knowledge-write-enabled: ${RAG_KNOWLEDGE_WRITE_ENABLED:false}
+
+logging:
+  level:
+    dev.langchain4j.mcp: ERROR
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
